@@ -17,12 +17,8 @@ class Solution {
     public List<List<Integer>> levelOrder(TreeNode root) {
         List<List<Integer>> ans = new ArrayList<>();
         Queue<TreeNode> q = new LinkedList<>();
-        level(root, ans, q);
-        return ans;
-    }
-
-    static private void level(TreeNode root, List<List<Integer>> ans, Queue<TreeNode> q) {
-        if (root == null) return;
+        
+        if (root == null) return ans;
         q.add(root);
 
         while (!q.isEmpty()){
@@ -36,5 +32,7 @@ class Solution {
             }
             ans.add(lvl);
         }
+
+        return ans;
     }
 }
